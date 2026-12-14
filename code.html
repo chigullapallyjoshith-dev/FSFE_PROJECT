@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartStay Booking Engine — Team 9</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f4f7fb;
+      color: #1a2433;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+    }
+
+    /* Header Section */
+    .header {
+      text-align: center;
+      max-width: 800px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      font-size: 2.2rem;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      color: #475569;
+      font-size: 1rem;
+    }
+
+    /* Interactive Booking Mockup Container */
+    .browser-window {
+      width: 100%;
+      max-width: 720px;
+      background: #1e293b;
+      border-radius: 16px;
+      border: 3px solid #0284c7;
+      box-shadow: 0 20px 35px rgba(15, 23, 42, 0.15);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .browser-bar {
+      background: #0f172a;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .red { background: #ef4444; }
+    .yellow { background: #f59e0b; }
+    .green { background: #10b981; }
+
+    .browser-title {
+      color: #f8fafc;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-left: 14px;
+      font-size: 0.95rem;
+    }
+
+    /* Hero Banner inside Mockup */
+    .hero-banner {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      padding: 30px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .callout-card {
+      background: #0f172a;
+      border: 2px solid #f59e0b;
+      border-radius: 10px;
+      padding: 14px 18px;
+      color: #ffffff;
+    }
+
+    .callout-card h4 {
+      color: #fbbf24;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .callout-card p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .live-pill {
+      background: #f59e0b;
+      color: #0f172a;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+
+    /* Search Filter Bar */
+    .search-bar {
+      background: #0f172a;
+      margin: 20px;
+      padding: 14px;
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-bar input,
+    .search-bar select {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      flex: 1;
+      min-width: 130px;
+    }
+
+    .search-btn {
+      background: #f59e0b;
+      color: #0f172a;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .search-btn:hover {
+      background: #fbbf24;
+    }
+
+    /* Room Cards */
+    .room-list {
+      padding: 0 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .room-card {
+      background: #0f172a;
+      border: 1.5px solid #10b981;
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .room-card.secondary {
+      border-color: #334155;
+    }
+
+    .room-info h3 {
+      color: #ffffff;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .room-info span {
+      font-size: 0.85rem;
+      color: #34d399;
+    }
+
+    .room-card.secondary .room-info span {
+      color: #38bdf8;
+    }
+
+    .status-available {
+      color: #10b981;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .book-btn {
+      background: transparent;
+      border: 1.5px solid #f59e0b;
+      color: #f59e0b;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .book-btn:hover {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+
+    /* 4-Step Workflow Section */
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .step {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      border: 2px solid #cbd5e1;
+    }
+
+    .step-header {
+      color: #ffffff;
+      font-weight: 700;
+      padding: 8px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    .s1 { border-color: #0284c7; background: #f0f9ff; }
+    .s1 .step-header { background: #0284c7; }
+
+    .s2 { border-color: #0d9488; background: #f0fdfa; }
+    .s2 .step-header { background: #0d9488; }
+
+    .s3 { border-color: #d97706; background: #fffbeb; }
+    .s3 .step-header { background: #d97706; }
+
+    .s4 { border-color: #1e293b; background: #f8fafc; }
+    .s4 .step-header { background: #1e293b; }
+
+    .step p {
+      font-size: 0.9rem;
+      color: #334155;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Project Title -->
+  <div class="header">
+    <div class="badge">TEAM 9 • PROJECT ABSTRACT</div>
+    <h1>Hotel Room Booking Engine</h1>
+    <p>Real-Time Room Inventory, Automated Reservations & Commission-Free Direct Bookings</p>
+  </div>
+
+  <!-- SmartStay UI Mockup -->
+  <div class="browser-window">
+    <div class="browser-bar">
+      <div class="dot red"></div>
+      <div class="dot yellow"></div>
+      <div class="dot green"></div>
+      <span class="browser-title">SMARTSTAY BOOKING ENGINE</span>
+    </div>
+
+    <div class="hero-banner">
+      <div class="callout-card">
+        <h4>&gt;&gt; ZERO DOUBLE BOOKING</h4>
+        <p>Real-Time Concurrency Lock</p>
+      </div>
+      <div class="live-pill">LIVE RATES</div>
+      <div class="callout-card" style="border-color: #10b981;">
+        <h4 style="color: #34d399;">&#10003; DIRECT &amp; COMMISSION-FREE</h4>
+        <p>Automated 24/7 Reservations</p>
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <input type="date" id="checkin" />
+      <input type="date" id="checkout" />
+      <select id="guests">
+        <option value="1">1 Guest</option>
+        <option value="2" selected>2 Guests</option>
+        <option value="4">4 Guests</option>
+      </select>
+      <button class="search-btn" onclick="checkAvailability()">SEARCH</button>
+    </div>
+
+    <!-- Room Listings -->
+    <div class="room-list" id="roomList">
+      <div class="room-card">
+        <div class="room-info">
+          <h3>Executive Suite | Ocean View</h3>
+          <span>Free Cancellation &bull; Instant Lock</span>
+        </div>
+        <div class="status-available" id="suiteStatus">AVAILABLE</div>
+      </div>
+
+      <div class="room-card secondary">
+        <div class="room-info">
+          <h3>Deluxe King Room | Breakfast</h3>
+          <span id="deluxeCount">Dynamic Pricing &bull; 2 Rooms Left</span>
+        </div>
+        <button class="book-btn" onclick="bookDeluxe()">BOOK NOW</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4-Step Process Flow -->
+  <div class="workflow">
+    <div class="step s1">
+      <div class="step-header">1. Search Rooms</div>
+      <p>Dates, Budget &amp; Guests</p>
+    </div>
+    <div class="step s2">
+      <div class="step-header">2. Live Availability</div>
+      <p>Real-Time Rate Check</p>
+    </div>
+    <div class="step s3">
+      <div class="step-header">3. Book &amp; Pay</div>
+      <p>Add-Ons &amp; Secure Pay</p>
+    </div>
+    <div class="step s4">
+      <div class="step-header">4. Instant Confirm</div>
+      <p>Auto-Lock &amp; Admin Sync</p>
+    </div>
+  </div>
+
+  <footer>
+    Team 9: E. Yaswanth Chowdary, K. Anudeep Rao, C. Joshith &bull; Hotel Room Booking Engine
+  </footer>
+
+  <!-- Interactive Concurrency Lock Demo -->
+  <script>
+    let deluxeRooms = 2;
+
+    function checkAvailability() {
+      const guests = document.getElementById("guests").value;
+      alert("Live Inventory Checked for " + guests + " Guest(s). Zero Overbooking Lock Active!");
+    }
+
+    function bookDeluxe() {
+      if (deluxeRooms > 0) {
+        deluxeRooms--;
+        document.getElementById("deluxeCount").textContent =
+          "Dynamic Pricing • " + deluxeRooms + " Room(s) Left";
+        alert("Room Locked & Confirmed! Real-time inventory updated.");
+      } else {
+        alert("Sold Out! Concurrency lock prevented double booking.");
+      }
+    }
+  </script>
+
+</body>
+</html>
